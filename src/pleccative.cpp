@@ -1,5 +1,6 @@
 #include <pleccative.hh>
 #include <sstream>
+#include <ostream>
 #include <cmath>
 #include <cfloat>
 #include <stdexcept>
@@ -74,8 +75,8 @@ bool Number::fromString(const std::string& str) {
                 return false;
             }
 
-            sign = sign_;
-            value = value_;
+            setSign(sign_);
+            setValue(value_);
 
             return true;
         }
@@ -85,13 +86,14 @@ Number operator+(const Number& lhs, const Number& rhs) {
     if(lhs.getSign() == rhs.getSign()) {
         result.setValue(lhs.getValue() + rhs.getValue());
     } else {
-        result.setValue(lhs.getValue() - rhs.getValue());
-        if(result.getValue() < 0.0f) {
-            result.setValue(-result.getValue());
+        float value = lhs.getValue() - rhs.getValue();
+        if(value < 0.0f) {
             result.setSign(rhs.getSign());
-        } else if (result.getValue() == 0) {
+        } else if (value == 0.0f) {
             result.setSign(POSITIVE);
         }
+
+        result.setValue(std::fabs(value));
     }
 
     return makeSigned(result);
@@ -163,14 +165,18 @@ bool operator!=(const Number& lhs, const Number& rhs) {
     return !(lhs == rhs);
 }
 
+std::ostream& operator<<(std::ostream& os, const Number& n) {
+    return os << n.toString();
+}
+
 Number makeSigned(const Number& n) {
     float value = n.getValue();
     if(n.isPositive()) {
-            return Positive(value);
+        return Positive(value);
     } else if(n.isNegative()) {
-            return Negative(value);
+        return Negative(value);
     } else if(n.isPleccative()) {
-            return Pleccative(value);
+        return Pleccative(value);
     }
 
     return Positive(value);

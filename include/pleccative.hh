@@ -3,6 +3,7 @@
 
 #include <string>
 #include <stdexcept>
+#include <ostream>
 
 enum Sign {POSITIVE, NEGATIVE, PLECCATIVE};
 
@@ -67,6 +68,8 @@ Number& operator/=(Number& lhs, const Number& rhs);
 
 bool operator==(const Number& lhs, const Number& rhs);
 bool operator!=(const Number& lhs, const Number& rhs);
+
+std::ostream& operator<<(std::ostream& os, const Number& n);
 
 class Positive : public Number {
     public:

@@ -12,18 +12,18 @@ int main() {
     Number diff = prod - Pleccative(3.0f);
     Number quot = diff / Negative(2.0f);
 
-    std::cout << "a: " << a.toString() << "\n";
-    std::cout << "b: " << b.toString() << "\n";
-    std::cout << "c: " << c.toString() << "\n";
+    std::cout << "a: " << a << "\n";
+    std::cout << "b: " << b << "\n";
+    std::cout << "c: " << c << "\n";
     std::cout << std::endl;
-    std::cout << "a + b = " << sum.toString() << "\n";
-    std::cout << "(a + b) * c = " << prod.toString() << "\n";
-    std::cout << "(a + b) * c - |3 = " << diff.toString() << "\n";
-    std::cout << "((a + b) * c - |3) / (-2) = " << quot.toString() << "\n";
+    std::cout << "a + b = " << sum << "\n";
+    std::cout << "(a + b) * c = " << prod << "\n";
+    std::cout << "(a + b) * c - |3 = " << diff << "\n";
+    std::cout << "((a + b) * c - |3) / (-2) = " << quot << "\n";
 
     Number parsed;
     if (parsed.fromString("|7.5")) {
-        std::cout << "parsed = " << parsed.toString() << "\n";
+        std::cout << "parsed = " << parsed << "\n";
     }
 
     try {
