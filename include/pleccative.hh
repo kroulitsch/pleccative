@@ -34,6 +34,10 @@ class Number {
             return value;
         }
 
+        bool isPositive() const;
+        bool isNegative() const;
+        bool isPleccative() const;
+
         std::string toString() const;
         bool fromString(const std::string& str);
 

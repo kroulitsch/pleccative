@@ -1,6 +1,19 @@
 #include <pleccative.hh>
 #include <sstream>
 #include <cmath>
+#include <stdexcept>
+
+bool Number::isPositive() const {
+    return getSign() == POSITIVE;
+}
+
+bool Number::isNegative() const {
+    return getSign() == NEGATIVE;
+}
+
+bool Number::isPleccative() const {
+    return getSign() == PLECCATIVE;
+}
 
 std::string Number::toString() const {
     std::string prefix;
@@ -92,15 +105,10 @@ Number operator*(const Number& lhs, const Number& rhs) {
     }
 
     Sign newSign = lhs.getSign();
-    switch(rhs.getSign()) {
-        case POSITIVE:
-            break;
-        case NEGATIVE:
+    if(rhs.isNegative()) {
             newSign = static_cast<Sign>((static_cast<int>(lhs.getSign()) + 1) % 3);
-            break;
-        case PLECCATIVE:
+    } else if(rhs.isPleccative()) {
             newSign = static_cast<Sign>(((static_cast<int>(lhs.getSign()) - 1) + 3) % 3);
-            break;
     }
     result.setSign(newSign);
 
@@ -118,7 +126,7 @@ Number operator/(const Number& lhs, const Number& rhs) {
     }
 
     Sign invSign = POSITIVE;
-    if(rhs.getSign() != POSITIVE) {
+    if(!rhs.isPositive()) {
         invSign = static_cast<Sign>(((3 - static_cast<int>(rhs.getSign())) % 3));
     }
 
@@ -128,12 +136,11 @@ Number operator/(const Number& lhs, const Number& rhs) {
 
 Number makeSigned(const Number& n) {
     float value = n.getValue();
-    switch(n.getSign()) {
-        case POSITIVE:
+    if(n.isPositive()) {
             return Positive(value);
-        case NEGATIVE:
+    } else if(n.isNegative()) {
             return Negative(value);
-        case PLECCATIVE:
+    } else if(n.isPleccative()) {
             return Pleccative(value);
     }
 

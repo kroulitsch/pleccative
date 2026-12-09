@@ -28,6 +28,7 @@ int main() {
 
     try {
         Number bad = a / Positive(0.0f);
+        (void)bad;
     } catch (const std::domain_error& e) {
         std::cout << "Chyba: " << e.what() << "\n";
     }
