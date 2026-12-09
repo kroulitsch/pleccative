@@ -169,6 +169,47 @@ std::ostream& operator<<(std::ostream& os, const Number& n) {
     return os << n.toString();
 }
 
+Number pow(const Number& base, int exp) {
+    if (exp == 0) {
+        return Positive(1.0f);
+    }
+
+    if (base.getValue() == 0.0f) {
+        if (exp < 0) {
+            throw std::domain_error("Zero cannot be raised to a negative power");
+        }
+        return Positive(0.0f);
+    }
+
+    float value = std::pow(base.getValue(), exp);
+    int rawSign = (static_cast<int>(base.getSign()) * exp) % 3;
+    Sign sign = static_cast<Sign>((rawSign + 3) % 3);
+    return makeSigned(Number(sign, value));
+}
+
+Number root(const Number& base, int n) {
+    if (n <= 0) {
+        throw std::invalid_argument("Root degree must be positive");
+    }
+    if (base.getValue() == 0.0f) {
+        return Positive(0.0f);
+    }
+
+    float value = std::pow(base.getValue(), 1.0f / static_cast<float>(n));
+    int s = static_cast<int>(base.getSign());
+
+    if (n % 3 == 0) {
+        if (s != 0) {
+            throw std::domain_error("No n-th root exists for non-positive sign when 3 divides n");
+        }
+        return Positive(value);
+    }
+
+    int inversedN = n % 3;
+    Sign sign = static_cast<Sign>((s * inversedN) % 3);
+    return makeSigned(Number(sign, value));
+}
+
 Number makeSigned(const Number& n) {
     float value = n.getValue();
     if(n.isPositive()) {

@@ -69,6 +69,9 @@ Number& operator/=(Number& lhs, const Number& rhs);
 bool operator==(const Number& lhs, const Number& rhs);
 bool operator!=(const Number& lhs, const Number& rhs);
 
+Number pow(const Number& base, int exp);
+Number root(const Number& base, int n);
+
 std::ostream& operator<<(std::ostream& os, const Number& n);
 
 class Positive : public Number {
