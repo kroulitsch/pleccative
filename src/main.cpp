@@ -9,7 +9,7 @@ int main() {
 
     Number sum = a + b;
     Number prod = sum * c;
-    Number diff = prod - Positive(4.0f);
+    Number diff = prod - Pleccative(3.0f);
     Number quot = diff / Negative(2.0f);
 
     std::cout << "a: " << a.toString() << "\n";
@@ -18,8 +18,8 @@ int main() {
     std::cout << std::endl;
     std::cout << "a + b = " << sum.toString() << "\n";
     std::cout << "(a + b) * c = " << prod.toString() << "\n";
-    std::cout << "diff = " << diff.toString() << "\n";
-    std::cout << "quot = " << quot.toString() << "\n";
+    std::cout << "(a + b) * c - |3 = " << diff.toString() << "\n";
+    std::cout << "((a + b) * c - |3) / (-2) = " << quot.toString() << "\n";
 
     Number parsed;
     if (parsed.fromString("|7.5")) {
@@ -30,7 +30,7 @@ int main() {
         Number bad = a / Positive(0.0f);
         (void)bad;
     } catch (const std::domain_error& e) {
-        std::cout << "Chyba: " << e.what() << "\n";
+        std::cout << "Error: " << e.what() << "\n";
     }
 
     return 0;

@@ -13,6 +13,10 @@ class Number {
             if (value_ < 0.0f) {
                 throw std::invalid_argument("Value cannot be negative");
             }
+
+            if (value_ == 0.0f) {
+                setSign(POSITIVE);
+            }
         }
 
         void setSign(Sign sign_) {
@@ -27,6 +31,11 @@ class Number {
             if (value_ < 0.0f) {
                 throw std::invalid_argument("Value cannot be negative");
             }
+
+            if (value_ == 0.0f) {
+                setSign(POSITIVE);
+            }
+
             value = value_;
         }
 
@@ -51,19 +60,27 @@ Number operator-(const Number& lhs, const Number& rhs);
 Number operator*(const Number& lhs, const Number& rhs);
 Number operator/(const Number& lhs, const Number& rhs);
 
+Number& operator+=(Number& lhs, const Number& rhs);
+Number& operator-=(Number& lhs, const Number& rhs);
+Number& operator*=(Number& lhs, const Number& rhs);
+Number& operator/=(Number& lhs, const Number& rhs);
+
+bool operator==(const Number& lhs, const Number& rhs);
+bool operator!=(const Number& lhs, const Number& rhs);
+
 class Positive : public Number {
     public:
-        Positive(float value_) : Number(POSITIVE, value_) {}
+        explicit Positive(float value_) : Number(POSITIVE, value_) {}
 };
 
 class Negative : public Number {
     public:
-        Negative(float value_) : Number(NEGATIVE, value_) {}
+        explicit Negative(float value_) : Number(NEGATIVE, value_) {}
 };
 
 class Pleccative : public Number {
     public:
-        Pleccative(float value_) : Number(PLECCATIVE, value_) {}
+        explicit Pleccative(float value_) : Number(PLECCATIVE, value_) {}
 };
 
 Number makeSigned(const Number& n);

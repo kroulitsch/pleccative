@@ -1,6 +1,7 @@
 #include <pleccative.hh>
 #include <sstream>
 #include <cmath>
+#include <cfloat>
 #include <stdexcept>
 
 bool Number::isPositive() const {
@@ -132,6 +133,34 @@ Number operator/(const Number& lhs, const Number& rhs) {
 
     Number inversedRhs(invSign, 1.0f / rhs.getValue());
     return makeSigned(lhs * inversedRhs);
+}
+
+Number& operator+=(Number& lhs, const Number& rhs) {
+    lhs = lhs + rhs;
+    return lhs;
+}
+
+Number& operator-=(Number& lhs, const Number& rhs) {
+    lhs = lhs - rhs;
+    return lhs;
+}
+
+Number& operator*=(Number& lhs, const Number& rhs) {
+    lhs = lhs * rhs;
+    return lhs;
+}
+
+Number& operator/=(Number& lhs, const Number& rhs) {
+    lhs = lhs / rhs;
+    return lhs;
+}
+
+bool operator==(const Number& lhs, const Number& rhs) {
+    return (lhs.getSign() == rhs.getSign() && std::fabs(lhs.getValue() - rhs.getValue()) < FLT_EPSILON);
+}
+
+bool operator!=(const Number& lhs, const Number& rhs) {
+    return !(lhs == rhs);
 }
 
 Number makeSigned(const Number& n) {
