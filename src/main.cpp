@@ -1,37 +1,38 @@
-#include "pleccative.hh"
+#include <pleccative.hh>
+#include <experiments.hh>
+
 #include <iostream>
 #include <stdexcept>
 
 int main() {
-    Positive a(5.0f);
-    Pleccative b(3.0f);
-    Negative c(2.0f);
+    setMode(TRIPOD);
 
-    Number sum = a + b;
-    Number prod = sum * c;
-    Number diff = prod - Pleccative(3.0f);
-    Number quot = diff / Negative(2.0f);
-
-    std::cout << "a: " << a << "\n";
-    std::cout << "b: " << b << "\n";
-    std::cout << "c: " << c << "\n";
-    std::cout << std::endl;
-    std::cout << "a + b = " << sum << "\n";
-    std::cout << "(a + b) * c = " << prod << "\n";
-    std::cout << "(a + b) * c - |3 = " << diff << "\n";
-    std::cout << "((a + b) * c - |3) / (-2) = " << quot << "\n";
-
-    Number parsed;
-    if (parsed.fromString("|7.5")) {
-        std::cout << "parsed = " << parsed << "\n";
+    std::cout << "=== Collatz (TRIPOD) from +41 ===\n";
+    auto seqT = collatzSequence(Positive(41.0f), 40);
+    for (size_t i = 0; i < seqT.size(); ++i) {
+        printValue(seqT[i]);
+        if (i + 1 < seqT.size()) std::cout << " -> ";
     }
+    std::cout << "\n\n";
 
-    try {
-        Number bad = a / Positive(0.0f);
-        (void)bad;
-    } catch (const std::domain_error& e) {
-        std::cout << "Error: " << e.what() << "\n";
+    Number cTripod = Pleccative(0.5f);
+    std::cout << "Mandelbrot iteration for " << cTripod << ": " << mandelbrotSet(cTripod, 100) << "\n";
+
+    renderMandelbrotSet("mandelbrot_tripod.ppm", 800, 600, 0.0f, 100);
+    std::cout << "Saved: mandelbrot_tripod.ppm\n\n";
+
+    setMode(CIRCULANT);
+
+    std::cout << "=== Collatz (CIRCULANT) ===\n";
+    auto seqC = collatzSequence(Circulant{7.0f, 2.0f, 1.0f}, 15);
+    for (size_t i = 0; i < seqC.size(); ++i) {
+        printValue(seqC[i]);
+        if (i + 1 < seqC.size()) std::cout << " -> ";
     }
+    std::cout << "\n\n";
+
+    renderMandelbrotSet("mandelbrot_circulant.ppm", 800, 600, 0.0f, 100);
+    std::cout << "Saved: mandelbrot_circulant.ppm\n";
 
     return 0;
 }

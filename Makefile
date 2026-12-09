@@ -2,6 +2,7 @@ CXX = g++
 CXXFLAGS = -std=c++20 -Wall -Wextra -pedantic -O2 -Iinclude
 
 TARGET = pleccative
+IMGNAMES = mandelbrot_tripod mandelbrot_circulant
 
 SRCDIR = src
 OBJDIR = build
@@ -10,7 +11,10 @@ SRCS = $(wildcard $(SRCDIR)/*.cpp)
 OBJS = $(patsubst $(SRCDIR)/%.cpp,$(OBJDIR)/%.o,$(SRCS))
 DEPS = $(OBJS:.o=.d)
 
-.PHONY: run clean
+PPMS = $(IMGNAMES:=.ppm)
+IMAGES = $(IMGNAMES:=.png)
+
+.PHONY: all run render clean
 
 all: $(TARGET)
 
@@ -26,5 +30,14 @@ $(OBJDIR)/%.o: $(SRCDIR)/%.cpp
 run: $(TARGET)
 	./$(TARGET)
 
+$(PPMS): $(TARGET)
+	./$(TARGET)
+
+%.png: %.ppm
+	ffmpeg -y -loglevel error -i $< $@
+
+render: $(IMAGES)
+
+
 clean:
-	rm -rf $(OBJDIR) $(TARGET)
+	rm -rf $(OBJDIR) $(TARGET) $(PPMS) $(IMAGES)
