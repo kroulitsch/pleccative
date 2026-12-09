@@ -2,13 +2,18 @@
 #define PLECCATIVE_HH
 
 #include <string>
-#include <sstream>
+#include <stdexcept>
 
 enum Sign {POSITIVE, NEGATIVE, PLECCATIVE};
 
 class Number {
     public:
-        Number(Sign sign_, float value_): sign(sign_), value(value_) {}
+        Number() {}
+        Number(Sign sign_, float value_): sign(sign_), value(value_) {
+            if (value_ < 0.0f) {
+                throw std::invalid_argument("Value cannot be negative");
+            }
+        }
 
         void setSign(Sign sign_) {
             sign = sign_;
@@ -19,6 +24,9 @@ class Number {
         }
 
         void setValue(float value_) {
+            if (value_ < 0.0f) {
+                throw std::invalid_argument("Value cannot be negative");
+            }
             value = value_;
         }
 
@@ -26,62 +34,8 @@ class Number {
             return value;
         }
 
-        std::string toString() const {
-            std::string result;
-
-            switch (sign) {
-                case POSITIVE:
-                    result = "+";
-                    break;
-                case NEGATIVE:
-                    result = "-";
-                    break;
-                case PLECCATIVE:
-                    result = "|";
-                    break;
-            }
-
-            result.append(std::to_string(value));
-
-            return result;
-        }
-
-        bool fromString(std::string& str) {
-            if (str.empty()) {
-                return false;
-            }
-
-            Sign sign_;
-            switch (str[0]) {
-                case '+':
-                    sign_ = POSITIVE;
-                    break;
-                case '-':
-                    sign_ = NEGATIVE;
-                    break;
-                case '|':
-                    sign_ = PLECCATIVE;
-                    break;
-                default:
-                    return false;
-            }
-
-            float value_ = 0.0;
-            std::istringstream iss(str.substr(1));
-            if (!(iss >> value_) || !std::isfinite(value_)) {
-                return false;
-            }
-
-            char extra;
-            if (iss >> extra) {
-                return false;
-            }
-
-            sign = sign_;
-            value = value_;
-
-            return true;
-        }
+        std::string toString() const;
+        bool fromString(const std::string& str);
 
     protected:
         Sign sign = POSITIVE;
@@ -92,5 +46,22 @@ Number operator+(const Number& lhs, const Number& rhs);
 Number operator-(const Number& lhs, const Number& rhs);
 Number operator*(const Number& lhs, const Number& rhs);
 Number operator/(const Number& lhs, const Number& rhs);
+
+class Positive : public Number {
+    public:
+        Positive(float value_) : Number(POSITIVE, value_) {}
+};
+
+class Negative : public Number {
+    public:
+        Negative(float value_) : Number(NEGATIVE, value_) {}
+};
+
+class Pleccative : public Number {
+    public:
+        Pleccative(float value_) : Number(PLECCATIVE, value_) {}
+};
+
+Number makeSigned(const Number& n);
 
 #endif
